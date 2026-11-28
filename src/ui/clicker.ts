@@ -279,6 +279,8 @@ export function initClicker(): void {
       
       <div class="click-rate" id="click-rate-display">— clicks/sec</div>
       
+      <p style="font-size: 9px; color: #999; text-align: center; margin-top: 8px;">Click rate based on current readings.</p>
+      
       <label style="font-size: 11px; color: #999; display: flex; gap: 8px; align-items: center; justify-content: center;">
         <input 
           type="checkbox" 

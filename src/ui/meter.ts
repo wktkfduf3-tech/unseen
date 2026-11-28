@@ -200,6 +200,10 @@ export function initMeter(): void {
         <span id="meter-time" class="meter-time">—</span>
       </div>
       
+      <div style="font-size: 9px; color: #999; margin: 8px 0; padding: 0 20px; line-height: 1.3;">
+        <p style="margin: 0;">Modelled forecasts for a grid cell (11 km in Europe, 45 km elsewhere), not a street sensor.</p>
+      </div>
+      
       <svg class="meter-faceplate" viewBox="0 0 320 480" xmlns="http://www.w3.org/2000/svg">
         <!-- Bezel/frame -->
         <rect width="320" height="480" fill="#1b1d1f" stroke="#b08d57" stroke-width="2"/>

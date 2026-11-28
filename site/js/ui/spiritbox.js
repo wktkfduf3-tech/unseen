@@ -2,7 +2,7 @@
  * Spirit box UI — forecast sweep and quiet window finder
  * Requirements: 5.1–5.5
  */
-import { quietWindow, windowIcs } from '../core/window';
+import { quietWindow, windowIcs } from '../core/window.js';
 let spiritboxState = {
     isSweeping: false,
     forecast: null,
@@ -164,6 +164,7 @@ function displayQuietWindow() {
         infoEl.innerHTML = `
       <div class="window-info">
         <p>${alt}</p>
+        <p style="font-size: 9px; color: #999; margin-top: 6px;">Based on modelled forecasts for this grid cell, not a street sensor. Local conditions may differ.</p>
         <button id="download-ics" style="margin-top: 8px; padding: 6px 12px; background: rgba(125, 255, 155, 0.2); border: 1px solid rgba(125, 255, 155, 0.5); color: #7dff9b; border-radius: 2px; cursor: pointer; font-size: 11px;">
           Add to calendar
         </button>

@@ -2,7 +2,7 @@
  * Field log UI — encounter storage and CSV export
  * Requirements: 7.1–7.3, 12.1–12.3
  */
-import { toCsv } from '../core/log';
+import { toCsv } from '../core/log.js';
 const STORAGE_KEY = 'unseen-fieldlog-entries';
 /**
  * Load entries from localStorage
@@ -38,7 +38,11 @@ function renderLog() {
     }
     // Sort by timestamp, newest first
     entries.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
-    entriesContainer.innerHTML = entries.map((entry, idx) => {
+    entriesContainer.innerHTML = `
+    <div style="font-size: 9px; color: #999; padding: 8px 0; border-bottom: 1px solid #333; margin-bottom: 8px;">
+      <p style="margin: 0;">Modelled forecasts for a grid cell, not a street sensor.</p>
+    </div>
+  ` + entries.map((entry, idx) => {
         const date = new Date(entry.timestamp);
         const timeStr = date.toLocaleString([], { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
         return `

@@ -2,8 +2,8 @@
  * API URL builders and fetch with sessionStorage cache
  * Properties P9: URL building, caching
  */
-import { parseForecast, parseGeocodingResponse, findNowIndex } from '../core/parse';
-import { PARAM_LATITUDE, PARAM_LONGITUDE, PARAM_TIMEZONE, } from '../core/fields';
+import { parseForecast, parseGeocodingResponse, findNowIndex } from '../core/parse.js';
+import { PARAM_LATITUDE, PARAM_LONGITUDE, PARAM_TIMEZONE, } from '../core/fields.js';
 const AIR_QUALITY_API = 'https://air-quality-api.open-meteo.com/v1/air-quality';
 const GEOCODING_API = 'https://geocoding-api.open-meteo.com/v1/search';
 /**

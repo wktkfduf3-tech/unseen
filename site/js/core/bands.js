@@ -2,7 +2,7 @@
  * WHO reference levels and ratio/band calculations
  * Property P1, P2, P3
  */
-import { CURRENT_PM2_5, CURRENT_PM10, CURRENT_NO2, CURRENT_OZONE, CURRENT_UV_INDEX, } from './fields';
+import { CURRENT_PM2_5, CURRENT_PM10, CURRENT_NO2, CURRENT_OZONE, CURRENT_UV_INDEX, } from './fields.js';
 /**
  * WHO 2021 Air Quality Guideline levels (µg/m³)
  * and UV index categories

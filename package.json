@@ -4,15 +4,17 @@
   "description": "UNSEEN — a ghost-hunting kit for real ghosts: air pollutants and UV you cannot see",
   "type": "module",
   "scripts": {
-    "build": "tsc -p .",
+    "build": "tsc -p . && node scripts/add-extensions.mjs",
     "test": "vitest run",
     "serve": "npx --yes http-server site -c-1 -p 8080",
-    "check": "node scripts/check-contracts.mjs && node scripts/check-budget.mjs"
+    "check": "node scripts/check-contracts.mjs && node scripts/check-budget.mjs",
+    "smoke": "node scripts/smoke.mjs"
   },
   "devDependencies": {
-    "typescript": "^5.3.3",
-    "vitest": "^1.0.4",
+    "@modelcontextprotocol/sdk": "^0.6.1",
     "fast-check": "^3.14.0",
-    "@modelcontextprotocol/sdk": "^0.6.1"
+    "playwright-core": "^1.65.1",
+    "typescript": "^5.3.3",
+    "vitest": "^1.0.4"
   }
 }

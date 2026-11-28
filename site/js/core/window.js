@@ -2,7 +2,7 @@
  * Quiet window calculation — finding the best time for outdoor activity
  * Pure functions for computing trailing means and searching for quiet windows
  */
-import { assess } from './bands';
+import { assess } from './bands.js';
 /**
  * Compute the trailing mean of a series over a window ending at endIndex
  * Returns null if fewer than minShare (default 75%) of values are non-null

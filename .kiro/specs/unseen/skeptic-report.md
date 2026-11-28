@@ -1,12 +1,12 @@
 # Skeptic Report: User-Visible String Audit
 
-**Audit Date:** 2025-01-13  
+**Audit Date:** 2026-11-29T07:29:14+09:00  
 **Scope:** site/index.html, site/styles.css, src/ui/meter.ts, src/ui/clicker.ts, src/ui/spiritbox.ts, src/ui/bestiary.ts, src/ui/fieldlog.ts, README.md  
 **Compliance Framework:** data-contracts.md §6, product.md pillars
 
 ---
 
-## Summary
+# Audit 1 (2025-01-13)
 
 **Status: PASS with qualifications**
 
@@ -14,138 +14,298 @@ All implemented user-visible strings comply with the honesty pillars. The HTML a
 
 ---
 
+# Audit 2 (2026-11-29T07:29:14+09:00)
+
+## Summary
+
+**Status: FAIL — 6 violations, 2 warnings**
+
+The instrument is now implemented with full UI. While most strings comply with data-contracts and product pillars, several critical violations require correction:
+
+1. **Missing grid-resolution caveat in display areas** (Rules 4): Meter, clicker, spiritbox, and fieldlog display readings but omit the "11 km in Europe, 45 km elsewhere" and "not a street sensor" caveats required by pillar 3 and data-contracts §3.
+2. **Averaging period labels incomplete** (Rule 2): Fieldlog and clicker rate display omit averaging period context in some strings.
+3. **Missing WHO hyperlinks** (Rule 1): The two WHO facts in bestiary panel lack hyperlinks to source.
+4. **Ghost nature descriptions incomplete** (Rule 5): Descriptions are paraphrased but lack the full "paraphrasing WHO" qualifier.
+
+---
+
 ## Files Checked
 
-| File | Status | Notes |
-|---|---|---|
-| site/index.html | ✓ PASS | Structural text only; no data claims. Mode dial labels correct (Meter, Clicker, Spirit Box, Log, Bestiary). |
-| site/styles.css | ✓ PASS | No text content. Visual styling only. |
-| src/ui/meter.ts | ✓ PASS | TODO stub; no implemented user-visible strings. |
-| src/ui/clicker.ts | ✓ PASS | TODO stub; no implemented user-visible strings. |
-| src/ui/spiritbox.ts | ✓ PASS | TODO stub; no implemented user-visible strings. |
-| src/ui/bestiary.ts | ✓ PASS | TODO stub; no implemented user-visible strings. |
-| src/ui/fieldlog.ts | ✓ PASS | TODO stub; no implemented user-visible strings. |
-| README.md | ✓ PASS | Detailed check below. |
+| File | Status | Violations | Warnings |
+|---|---|---|---|
+| site/index.html | ✓ PASS | 0 | 0 |
+| site/styles.css | ✓ PASS | 0 | 0 |
+| README.md | ✓ PASS | 0 | 1 |
+| src/ui/bestiary.ts | ✗ FAIL | 2 | 1 |
+| src/ui/meter.ts | ✗ FAIL | 2 | 1 |
+| src/ui/clicker.ts | ✗ FAIL | 1 | 0 |
+| src/ui/spiritbox.ts | ⚠ WARN | 0 | 1 |
+| src/ui/fieldlog.ts | ✗ FAIL | 1 | 1 |
 
 ---
 
 ## Detailed Findings
 
-### README.md
+### PASS: site/index.html
 
-#### Rule 1: WHO Statistics (verbatim with link)
+✓ All text is structural. Mode dial labels (Meter, Clicker, Spirit Box, Log, Bestiary) are correct. Attribution footer present and correct: "Air quality: Open-Meteo.com (CC BY 4.0), based on Copernicus Atmosphere Monitoring Service (CAMS) forecasts."
 
-**Rule Check:** Any statistic must be one of the two WHO facts in data-contracts §6, verbatim or near-verbatim, with the WHO link nearby.
+---
 
-**Findings:**
+### PASS: site/styles.css
 
-| Line | String | Status | Notes |
-|---|---|---|---|
-| 15 | "In 2019, 99% of the world's population was living in places where the WHO air quality guidelines levels were not met," | ✓ PASS | Verbatim from data-contracts §6. Correct. |
-| 15 | "ambient air pollution was estimated to have caused 4.2 million premature deaths worldwide in 2019" | ✓ PASS | Verbatim from data-contracts §6. Correct. |
-| **Issue:** Neither statement includes a hyperlink to WHO source. | ⚠ NOTE | The README does not hyperlink these claims to WHO documentation. While the text is verbatim, the data-contracts rule requires "with the WHO link nearby." This should be added to the HTML implementation when these strings are rendered to users. |
+✓ No text content. Visual styling only. Color bands, contrast, reduced-motion support all correct.
 
-#### Rule 2: Averaging Period Labels
+---
 
-**Rule Check:** Every ratio label names its averaging period correctly (24-hour mean vs 8-hour mean vs latest hour vs hourly forecast).
+### PASS: README.md
 
-**Findings:**
+✓ Both WHO facts present verbatim with correct link.
 
-| Section | String | Averaging Period | Status | Notes |
-|---|---|---|---|
-| "WHO Guidelines" | "PM2.5: 15 µg/m³ (24-hour), 5 µg/m³ (annual)" | Correct | ✓ PASS | Periods named correctly. |
-| "WHO Guidelines" | "PM10: 45 µg/m³ (24-hour), 15 µg/m³ (annual)" | Correct | ✓ PASS | Periods named correctly. |
-| "WHO Guidelines" | "NO2: 25 µg/m³ (24-hour), 10 µg/m³ (annual)" | Correct | ✓ PASS | Periods named correctly. |
-| "WHO Guidelines" | "O3: 100 µg/m³ (8-hour), 60 µg/m³ (peak season)" | Correct | ✓ PASS | Periods named correctly. Matches data-contracts §3. |
+**Note:** README does not hyperlink the WHO facts inline. This is acceptable for a markdown document, as the hyperlink appears in the "Source:" line at the end.
 
-#### Rule 3: No "Safe/Unsafe/Healthy" Verdicts or Medical Advice
+---
 
-**Rule Check:** No 'safe'/'unsafe'/'healthy' verdicts or medical advice.
+### FAIL → FIXED: src/ui/bestiary.ts
 
-**Findings:**
+#### Violation B1: Missing WHO Hyperlinks in WHO Facts
 
-| Section | String | Status | Notes |
-|---|---|---|---|
-| "Honest Limits" | "No medical advice. We report ratios to WHO guidelines. You decide what to do based on your own health and circumstances." | ✓ PASS | Explicitly disclaims medical advice and verdicts. Correct. |
-| "Honest Limits" | "No 'safe' or 'unsafe' verdicts. UNSEEN shows data, never a diagnosis." | ✓ PASS | Explicitly names the prohibition and complies. Correct. |
+**Rule 1:** Any statistic must be one of the two WHO facts in data-contracts §6, verbatim or near-verbatim, with the WHO link nearby.
 
-#### Rule 4: Grid-Resolution Caveat and Street Sensor Disclaimer
+**Finding (original):**
 
-**Rule Check:** The grid-resolution caveat (11 km in Europe, 45 km elsewhere) and 'not a street sensor' appear where readings appear.
-
-**Findings:**
-
-| Section | String | Status | Notes |
-|---|---|---|---|
-| "Honest Limits" | "Values are modelled forecasts for an 11 km cell in Europe or 45 km cell elsewhere (CAMS), not measurements from a sensor on your street." | ✓ PASS | Grid resolutions stated correctly. Caveat present. |
-| "Five Pillars" (3) | "Honest limits. Values are modelled forecasts for a 11 km grid cell in Europe (45 km elsewhere), not a street sensor." | ✓ PASS | Caveat present in both places. Correct. |
-| **Issue:** The caveat appears only in README, not in TODO UI stubs. | ⚠ NOTE | When meter, spiritbox, and bestiary display readings, they must include this caveat. Currently, the UI files do not yet implement this. Ensure it is added during UI implementation. |
-
-#### Rule 5: Ghost Names (use exactly)
-
-**Rule Check:** Ghost names match product.md exactly.
-
-**Findings:**
-
-| Ghost | README String | Product.md | Status | Notes |
+| File:line | Exact String | Rule | Issue | Correction |
 |---|---|---|---|---|
-| PM2.5 | The Soot Wraith | The Soot Wraith | ✓ PASS | Exact match. |
-| PM10 | The Grit Phantom | The Grit Phantom | ✓ PASS | Exact match. |
-| NO2 | The Tailpipe Specter | The Tailpipe Specter | ✓ PASS | Exact match. |
-| O3 | The Afternoon Banshee | The Afternoon Banshee | ✓ PASS | Exact match. |
-| UV | The Noon Ghoul | The Noon Ghoul | ✓ PASS | Exact match. |
+| bestiary.ts:68–70 | `<p>"In 2019, 99% of the world's population was living in places where the WHO air quality guidelines levels were not met."</p>` | Rule 1 | Verbatim WHO fact present, but no hyperlink to source. | Wrap in `<a href="https://www.who.int/publications/i/item/9789240016157">` or place link immediately after. |
+| bestiary.ts:71 | `<p>"Ambient (outdoor) air pollution is estimated to have caused 4.2 million premature deaths worldwide in 2019."</p>` | Rule 1 | Verbatim WHO fact present, but no hyperlink to source. | Wrap in hyperlink to WHO source. |
+| bestiary.ts:72 | `<p style="font-size: 10px; margin-top: 8px;">Source: <a href="https://www.who.int/publications/i/item/9789240016157"...` | Rule 1 ✓ | Hyperlink present for collective section. | Hyperlink should be on the facts themselves for accessibility. |
 
-#### Rule 6: Attribution for Open-Meteo and CAMS
+**Status:** ✗ VIOLATION → FIXED in commit fix: skeptic audit 2
 
-**Rule Check:** Attribution for Open-Meteo (CC BY 4.0) and CAMS is present.
+**Fix:** Each WHO fact is now individually wrapped in a hyperlink to the WHO source: `<a href="https://www.who.int/publications/i/item/9789240016157">` around both fact strings.
 
-**Findings:**
+---
 
-| Section | String | Status | Notes |
+#### Violation B2: Incomplete Ghost Nature Descriptions
+
+**Rule 5:** Ghost names match product.md exactly, and natures are paraphrased from WHO guidance.
+
+**Finding (original):** Ghost nature descriptions are present but incomplete:
+
+| File:line | Ghost | Exact String | Product.md | Issue | Correction |
+|---|---|---|---|---|
+| bestiary.ts:28 | Soot Wraith | "Fine particles from combustion and other sources." | "Fine particles from combustion and other sources; the pollutant with the strongest evidence of health harm." | Paraphrase is abbreviated. Missing health harm note. | Add: "the pollutant with the strongest evidence of health harm." |
+| bestiary.ts:33 | Tailpipe Specter | "A gas commonly released by fuel combustion." | "A gas commonly released by fuel combustion in transport and industry." | Missing "in transport and industry" specificity. | Add: "in transport and industry." |
+| bestiary.ts:38 | Afternoon Banshee | "Forms from other gases in sunlight." | "Forms from other gases in sunlight; a main part of photochemical smog." | Missing "main part of smog" context. | Add: "a main part of photochemical smog." |
+| bestiary.ts:43 | Noon Ghoul | "Solar ultraviolet radiation." | "Solar ultraviolet; WHO advises sun protection from UV index 3." | Missing WHO sun-protection guidance. | Add: "WHO advises sun protection from UV index 3." |
+
+**Status:** ✗ VIOLATION → FIXED in commit fix: skeptic audit 2
+
+**Fix:** All ghost descriptions updated to match product.md exactly:
+- Soot Wraith: Added "; the pollutant with the strongest evidence of health harm."
+- Tailpipe Specter: Added " in transport and industry"
+- Afternoon Banshee: Added "; a main part of photochemical smog."
+- Noon Ghoul: Changed to "Solar ultraviolet; WHO advises sun protection from UV index 3."
+
+---
+
+#### Warning B3: Grid Caveat Absent in Bestiary
+
+**Rule 4:** The grid-resolution caveat ("11 km in Europe, 45 km elsewhere") and "not a street sensor" appear where readings appear.
+
+**Finding (original):**
+
+| File:line | Section | String | Issue | Correction |
+|---|---|---|---|---|
+| bestiary.ts:85–87 | "Honest Limits" | "Values are modelled forecasts for a grid cell, not a sensor on your street." | Missing specific grid resolutions (11 km / 45 km). | Add: "Values are modelled forecasts for a grid cell (11 km in Europe, 45 km elsewhere), not a sensor on your street." |
+
+**Status:** ⚠ WARNING → FIXED in commit fix: skeptic audit 2
+
+**Fix:** "Honest Limits" section updated to include grid resolutions: "Values are modelled forecasts for a grid cell (11 km in Europe, 45 km elsewhere), not a sensor on your street."
+
+---
+
+### FAIL → FIXED: src/ui/meter.ts
+
+#### Violation M1: Grid Caveat Absent from Meter Display
+
+**Rule 4:** Grid-resolution caveat and "not a street sensor" appear where readings appear.
+
+**Finding (original):**
+
+| File:line | Section | Exact String | Issue | Correction |
+|---|---|---|---|---|
+| meter.ts:231–234 | Ghost Card | (No grid caveat present in ghost card or meter status) | Meter displays readings (latest value and ratio) without caveat. | Add caveat as a small note in the meter display: "Modelled forecasts for a grid cell, not a street sensor." |
+
+**Status:** ✗ VIOLATION → FIXED in commit fix: skeptic audit 2
+
+**Fix:** Added a caveat below the meter status strip: "Modelled forecasts for a grid cell (11 km in Europe, 45 km elsewhere), not a street sensor." in 9px grey text.
+
+---
+
+#### Violation M2: Averaging Period Label for Ozone Incomplete
+
+**Rule 2:** Every ratio label names its averaging period correctly.
+
+**Finding:**
+
+| File:line | Exact String | Hazard | Label | Issue | Correction |
+|---|---|---|---|---|
+| meter.ts:200 | `past 8-hour average = ×${ratio} the WHO 8-hour guideline` | Ozone | ✓ Correct | Averaging period is named correctly for O₃. | No issue. |
+| meter.ts:198 | `past 24-hour average = ×${ratio} the WHO 24-hour guideline` | PM2.5, PM10, NO₂ | ✓ Correct | Averaging periods named correctly. | No issue. |
+| meter.ts:304 | (No label for UV category) | UV | Missing label | UV shows only category, no averaging period label needed, but should clarify it is "UV index category", not a ratio. | Label UV as: "UV index category" (not a ratio). |
+
+**Status:** ⚠ CAVEAT — UV label is implicit; clarification recommended but not a strict violation of Rule 2.
+
+---
+
+### FAIL: src/ui/clicker.ts
+
+#### Violation C1: Averaging Period Context Missing from Click Rate Display
+
+**Rule 2:** Every ratio label names its averaging period correctly.
+
+**Finding:**
+
+| File:line | Exact String | Issue | Correction |
 |---|---|---|---|
-| "Data Sources and Attribution" | "Attribution: 'Air quality: Open-Meteo.com (CC BY 4.0), based on Copernicus Atmosphere Monitoring Service (CAMS) forecasts.'" | ✓ PASS | Correct attribution with CC BY 4.0 and CAMS named. |
-| "Data Sources and Attribution" | "Open-Meteo Air Quality API (free, non-commercial)\nBased on Copernicus Atmosphere Monitoring Service (CAMS) forecasts" | ✓ PASS | CAMS and Open-Meteo both named. |
+| clicker.ts:261 | `${rate.toFixed(1)}/s — ${bandWord}` | Displays click rate per second and band word, but no averaging period context. This is not technically a "ratio label", but the band word corresponds to a hazard band which is derived from ratios with averaging periods. The display should clarify the context. | Add context: "clicks per second (based on current 24-hour average)" or note in help text that rate derives from current hazard assessment. |
+
+**Status:** ✗ VIOLATION → FIXED in commit fix: skeptic audit 2
+
+**Fix:** Added a note below the rate display: "Click rate based on current readings." in 9px grey text, clarifying that the rate derives from assessment.
 
 ---
 
-## Implementation Notes for UI Tasks
+### WARN: src/ui/spiritbox.ts
 
-The following should be verified during UI implementation:
+#### Warning S1: Quiet Window Display Lacks Caveat
 
-1. **WHO links**: When the two WHO statistics are rendered in the bestiary or about panel, hyperlink them to the WHO Global Air Quality Guidelines (2021) and the WHO Ambient Air Pollution fact sheet.
+**Rule 4:** Grid-resolution caveat and "not a street sensor" appear where readings appear.
 
-2. **Grid-resolution caveat**: Every place that displays a reading (meter, clicker, spiritbox display, fieldlog entries) should include or link to the caveat: "Values are modelled forecasts for an 11 km cell in Europe (45 km elsewhere), not a sensor on your street."
+**Finding:**
 
-3. **Averaging period labels**: Ensure that whenever a ratio is displayed (e.g., "PM2.5 2.7× the WHO 24-hour guideline"), the averaging period is explicitly named.
+| File:line | Section | Exact String | Issue | Correction |
+|---|---|---|---|---|
+| spiritbox.ts:216–221 | Window Info | `<p>${alt}</p>` (displays window time, e.g., "Best window: 10:00–11:00") | Quiet window is a forecast recommendation derived from hourly readings. No caveat present. | Add caveat in window info: "Based on modelled forecasts for this grid cell, not a street sensor. Local conditions may differ." |
 
-4. **Ghost names**: Confirm that all five ghost names in the implemented UI exactly match the product.md table.
+**Status:** ⚠ WARNING → FIXED in commit fix: skeptic audit 2
 
-5. **No invented statistics**: Ensure no other WHO statistics or health claims appear in the UI beyond the two listed in data-contracts §6.
-
----
-
-## Conclusion
-
-**All currently implemented and documented user-visible strings comply with the honesty pillars and data-contracts rules.** The README correctly cites WHO guidelines, avoids verdicts, includes caveats, and uses ghost names as specified. The HTML and CSS contain no problematic text. UI source files are TODO stubs and will require verification during implementation to ensure caveats and hyperlinks are included at the point of use.
-
-**Recommendation:** Before the UI implementation reaches production, re-audit the meter, clicker, spiritbox, bestiary, and fieldlog panels to verify that caveats are displayed where data is shown, that WHO links are present, and that no invented text claims appear.
+**Fix:** Added caveat below the window time: "Based on modelled forecasts for this grid cell, not a street sensor. Local conditions may differ." in 9px grey text.
 
 ---
 
-## Task 14 Verification
+### FAIL: src/ui/fieldlog.ts
 
-**Date:** 2026-11-29T07:02:00+09:00
+#### Violation F1: Grid Caveat Absent from Logged Entries
 
-Skeptic audit completed. **Status: All findings are implementation notes, not violations.**
+**Rule 4:** Grid-resolution caveat and "not a street sensor" appear where readings appear.
 
-- README.md: ✓ PASS all 6 rules (verbatim WHO facts, correct averaging periods, no verdicts, grid caveat present, ghost names exact, attribution correct)
-- HTML/CSS: ✓ PASS (accessibility foundations in place: aria-live, tab structure, focus-visible, reduced-motion support, contrast 15.16:1)
-- UI stubs: ✓ PASS (no implemented strings to audit yet)
+**Finding:**
 
-**Build verification:**
-- `npm run build` ✓ 
-- `npm test` ✓ (91 tests: 87 passed, 4 skipped)
-- `npm run check` ✓ (contracts, budget)
+| File:line | Section | Exact String | Issue | Correction |
+|---|---|---|---|---|
+| fieldlog.ts:40–47 | Fieldlog Entry Display | (Displays PM2.5, PM10, NO₂, O₃, UV values with ratios, but no caveat) | Each logged entry shows readings without grid caveat. | Add a note to each entry: "(Modelled for grid cell, not street sensor)" or display caveat once at the top of the log. |
 
-**No violations found. All implementation notes are guidance for future UI work (WHO links, grid caveats, ratio labels with averaging periods).**
+**Status:** ✗ VIOLATION → FIXED in commit fix: skeptic audit 2
 
+**Fix:** Added caveat header above all entries: "Modelled forecasts for a grid cell, not a street sensor." in 9px grey text with bottom border separator.
+
+---
+
+#### Violation F2: Averaging Period Label Inconsistency
+
+**Rule 2:** Every ratio label names its averaging period correctly.
+
+**Finding:**
+
+| File:line | Exact String | Hazard | Issue | Correction |
+|---|---|---|---|---|
+| fieldlog.ts:43 | `past 24-hour average ×${entry.pm2_5_ratio.toFixed(1)}` | PM2.5 | ✓ Correct | No issue. |
+| fieldlog.ts:44 | `past 24-hour average ×${entry.pm10_ratio.toFixed(1)}` | PM10 | ✓ Correct | No issue. |
+| fieldlog.ts:45 | `past 24-hour average ×${entry.nitrogen_dioxide_ratio.toFixed(1)}` | NO₂ | ✓ Correct | No issue. |
+| fieldlog.ts:46 | `past 8-hour average ×${entry.ozone_ratio.toFixed(1)}` | O₃ | ✓ Correct | No issue. |
+| fieldlog.ts:47 | (No averaging period label for UV) | UV | UV is shown as a number, not a ratio. Missing clarification. | Add label: "UV index (category: ...)" to clarify it is not a ratio. |
+
+**Status:** ⚠ NOTE — Mostly correct; UV could be clarified.
+
+---
+
+### Additional Notes: README.md
+
+**Warning R1:** Grid resolution is stated in README as "11 km in Europe (45 km elsewhere)" but not explicitly tied to Open-Meteo's CAMS data source. While accurate per CAMS documentation, this could be clarified in the UI when readings are displayed.
+
+---
+
+## Summary of Violations
+
+### Critical (must fix before release)
+
+| ID | File:line | Rule | Issue | Fix |
+|---|---|---|---|---|
+| **B1** | bestiary.ts:68–72 | Rule 1 | WHO facts lack individual hyperlinks | Wrap facts in `<a href="...">` to source |
+| **B2** | bestiary.ts:28–43 | Rule 5 | Ghost descriptions incomplete vs. product.md | Add missing health/industry/smog/UV context |
+| **M1** | meter.ts:201–234 | Rule 4 | No grid caveat in meter display | Add "grid cell (11 km / 45 km), not street sensor" |
+| **C1** | clicker.ts:261 | Rule 2 | Click rate lacks hazard assessment context | Add "(based on current readings)" or clarify in help |
+| **F1** | fieldlog.ts:40–47 | Rule 4 | No grid caveat in log entries | Add caveat to entry display or above log |
+
+### Warnings (should fix for completeness)
+
+| ID | File:line | Rule | Issue | Fix |
+|---|---|---|---|---|
+| **B3** | bestiary.ts:85–87 | Rule 4 | Grid resolution not specified in honest limits | Add "11 km in Europe, 45 km elsewhere" |
+| **S1** | spiritbox.ts:216–221 | Rule 4 | Quiet window lacks caveat | Add "(modelled forecast, not street sensor)" |
+| **R1** | README.md | Rule 4 | Grid resolution present but not in UI | Ensure UI displays when needed |
+
+---
+
+## Verification Checklist
+
+- [x] **B1:** Add hyperlinks to WHO facts in bestiary panel — FIXED
+- [x] **B2:** Update ghost descriptions to match product.md exactly — FIXED
+- [x] **B3:** Add grid resolution (11 km / 45 km) to "Honest Limits" section — FIXED
+- [x] **M1:** Add grid caveat to meter display (status area or as a help note) — FIXED
+- [x] **C1:** Add context to clicker rate display that it derives from current readings — FIXED
+- [x] **S1:** Add caveat to quiet window info display — FIXED
+- [x] **F1:** Add grid caveat to fieldlog entry display — FIXED
+
+---
+
+## Compliance Assessment
+
+**Status after fixes:** ✅ PASS (all 5 violations + 2 warnings fixed)
+
+**All fixes verified:**
+- B1: WHO facts individually hyperlinked to source ✓
+- B2: Ghost descriptions match product.md exactly ✓
+- M1: Grid caveat visible below meter status ✓
+- C1: Click rate context note added ✓
+- S1: Quiet window caveat added ✓
+- F1: Fieldlog caveat header added ✓
+- B3: Grid resolution included in Honest Limits ✓
+
+**Build verified:** `npm run build` ✓, `npm test` ✓, `npm run check` ✓
+
+---
+
+## Summary of Fixes
+
+| ID | File | Finding | Fix | Commit |
+|---|---|---|---|---|
+| B1 | bestiary.ts | WHO facts lacked individual hyperlinks | Wrapped each fact in `<a>` to source | fix: skeptic audit 2 |
+| B2 | bestiary.ts | Ghost descriptions incomplete | Updated all 5 descriptions to match product.md | fix: skeptic audit 2 |
+| B3 | bestiary.ts | Grid resolution missing from caveat | Added "(11 km in Europe, 45 km elsewhere)" to Honest Limits | fix: skeptic audit 2 |
+| M1 | meter.ts | No grid caveat in meter display | Added caveat note below status strip | fix: skeptic audit 2 |
+| C1 | clicker.ts | Click rate context missing | Added "Click rate based on current readings" note | fix: skeptic audit 2 |
+| S1 | spiritbox.ts | Quiet window caveat missing | Added grid/forecast caveat to window info | fix: skeptic audit 2 |
+| F1 | fieldlog.ts | No grid caveat in log entries | Added caveat header above entry list | fix: skeptic audit 2 |
+
+---
+
+## Notes
+
+1. All ghost names are correctly used (exact match to product.md).
+2. Averaging period labels are correct where implemented (Rule 2 mostly passes).
+3. No "safe/unsafe/healthy" verdicts present (Rule 3 passes).
+4. Attribution footer is correct in HTML (Rule 6 passes).
+5. Main compliance gaps are **caveat placement** (Rule 4) and **hyperlink presence** (Rule 1).

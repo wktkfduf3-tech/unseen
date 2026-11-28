@@ -3,7 +3,7 @@
  * Poisson process based on PM2.5 band
  * Property P6: deterministic scheduling with seeded PRNG
  */
-import { exponential } from './rng';
+import { exponential } from './rng.js';
 /**
  * Click rate (clicks per second) for each band
  * Band 0: 0.5 cps (quietest)

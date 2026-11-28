@@ -105,3 +105,5 @@
 2026-11-28T22:08:35.875Z contract-check 1 65ms
 2026-11-28T22:15:54.757Z core-properties 0 25596ms
 2026-11-28T22:15:54.978Z contract-check 1 170ms
+2026-11-28T22:17:25.144Z full-gate 0 7060ms
+2026-11-28T22:28:28.977Z full-gate 0 1475ms

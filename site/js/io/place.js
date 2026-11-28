@@ -1,7 +1,7 @@
 /**
  * Geolocation and geocoding search
  */
-import { searchPlaces as apiSearchPlaces } from './api';
+import { searchPlaces as apiSearchPlaces } from './api.js';
 /**
  * Get the user's current location via Geolocation API
  * Returns location data or uses a default

@@ -16,7 +16,7 @@ export function initBestiary(): void {
       
       <div class="ghost-entry">
         <h3>The Soot Wraith</h3>
-        <p>Fine particles from combustion and other sources.</p>
+        <p>Fine particles from combustion and other sources; the pollutant with the strongest evidence of health harm.</p>
         <p style="margin-top: 4px; font-size: 10px; color: #666;">PM2.5 · 24-hour WHO level: 15 µg/m³</p>
       </div>
       
@@ -28,19 +28,19 @@ export function initBestiary(): void {
       
       <div class="ghost-entry">
         <h3>The Tailpipe Specter</h3>
-        <p>A gas commonly released by fuel combustion.</p>
+        <p>A gas commonly released by fuel combustion in transport and industry.</p>
         <p style="margin-top: 4px; font-size: 10px; color: #666;">NO₂ · 24-hour WHO level: 25 µg/m³</p>
       </div>
       
       <div class="ghost-entry">
         <h3>The Afternoon Banshee</h3>
-        <p>Forms from other gases in sunlight.</p>
+        <p>Forms from other gases in sunlight; a main part of photochemical smog.</p>
         <p style="margin-top: 4px; font-size: 10px; color: #666;">O₃ · 8-hour WHO level: 100 µg/m³</p>
       </div>
       
       <div class="ghost-entry">
         <h3>The Noon Ghoul</h3>
-        <p>Solar ultraviolet radiation.</p>
+        <p>Solar ultraviolet; WHO advises sun protection from UV index 3.</p>
         <p style="margin-top: 4px; font-size: 10px; color: #666;">UV Index</p>
       </div>
       
@@ -126,15 +126,14 @@ export function initBestiary(): void {
       <h2 style="font-size: 13px; color: #7dff9b; margin: 16px 0 12px;">WHO Facts</h2>
       
       <div class="who-facts">
-        <p>"In 2019, 99% of the world's population was living in places where the WHO air quality guidelines levels were not met."</p>
-        <p>"Ambient (outdoor) air pollution is estimated to have caused 4.2 million premature deaths worldwide in 2019."</p>
-        <p style="font-size: 10px; margin-top: 8px;">Source: <a href="https://www.who.int/publications/i/item/9789240016157" style="color: #7dff9b; text-decoration: none;">WHO global air quality guidelines (2021)</a></p>
+        <p><a href="https://www.who.int/publications/i/item/9789240016157" style="color: #7dff9b; text-decoration: none;">"In 2019, 99% of the world's population was living in places where the WHO air quality guidelines levels were not met."</a></p>
+        <p><a href="https://www.who.int/publications/i/item/9789240016157" style="color: #7dff9b; text-decoration: none;">"Ambient (outdoor) air pollution is estimated to have caused 4.2 million premature deaths worldwide in 2019."</a></p>
       </div>
       
       <h2 style="font-size: 13px; color: #7dff9b; margin: 16px 0 12px;">Honest Limits</h2>
       
       <div class="honest-limits">
-        <p>Values are modelled forecasts for a grid cell, not a sensor on your street.</p>
+        <p>Values are modelled forecasts for a grid cell (11 km in Europe, 45 km elsewhere), not a sensor on your street.</p>
         <p style="margin-top: 8px;">Hourly values are compared to guideline levels defined for longer averaging periods, as a reference only.</p>
         <p style="margin-top: 8px;">We show each pollutant as a multiple of its WHO guideline level, so you can decide what matters for you.</p>
       </div>

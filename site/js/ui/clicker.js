@@ -2,8 +2,8 @@
  * Clicker UI — Geiger-style press-and-hold button
  * Requirements: 4.1–4.4
  */
-import { clickRate, scheduleClicks } from '../core/clicks';
-import { mulberry32 } from '../core/rng';
+import { clickRate, scheduleClicks } from '../core/clicks.js';
+import { mulberry32 } from '../core/rng.js';
 let clickerState = {
     isPressed: false,
     audioContext: null,
@@ -229,6 +229,8 @@ export function initClicker() {
       </button>
       
       <div class="click-rate" id="click-rate-display">— clicks/sec</div>
+      
+      <p style="font-size: 9px; color: #999; text-align: center; margin-top: 8px;">Click rate based on current readings.</p>
       
       <label style="font-size: 11px; color: #999; display: flex; gap: 8px; align-items: center; justify-content: center;">
         <input 

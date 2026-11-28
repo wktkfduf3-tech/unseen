@@ -2,7 +2,7 @@
  * Hazard meter UI — EMF-style 5-LED indicator
  * Requirements: 3.1–3.3, 9.2
  */
-import { GHOST_NAMES, GHOST_NATURE } from '../core/ghosts';
+import { GHOST_NAMES, GHOST_NATURE } from '../core/ghosts.js';
 function getBandColor(band) {
     if (band === null)
         return '#333333';
@@ -173,6 +173,10 @@ export function initMeter() {
       <div class="meter-status">
         <span id="meter-place" class="meter-place">—</span>
         <span id="meter-time" class="meter-time">—</span>
+      </div>
+      
+      <div style="font-size: 9px; color: #999; margin: 8px 0; padding: 0 20px; line-height: 1.3;">
+        <p style="margin: 0;">Modelled forecasts for a grid cell (11 km in Europe, 45 km elsewhere), not a street sensor.</p>
       </div>
       
       <svg class="meter-faceplate" viewBox="0 0 320 480" xmlns="http://www.w3.org/2000/svg">

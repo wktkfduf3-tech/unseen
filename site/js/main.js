@@ -2,14 +2,14 @@
  * UNSEEN main entry point
  * Routing, boot logic, and UI wiring
  */
-import { initMeter, updateMeter } from './ui/meter';
-import { initClicker, updateClicker, stopClicker } from './ui/clicker';
-import { initSpiritBox, updateSpiritBox, stopSpiritBox } from './ui/spiritbox';
-import { initBestiary } from './ui/bestiary';
-import { initFieldLog, updateFieldLog } from './ui/fieldlog';
-import { getForecast } from './io/api';
-import { getCurrentLocation } from './io/place';
-import { assess } from './core/bands';
+import { initMeter, updateMeter } from './ui/meter.js';
+import { initClicker, updateClicker, stopClicker } from './ui/clicker.js';
+import { initSpiritBox, updateSpiritBox, stopSpiritBox } from './ui/spiritbox.js';
+import { initBestiary } from './ui/bestiary.js';
+import { initFieldLog, updateFieldLog } from './ui/fieldlog.js';
+import { getForecast } from './io/api.js';
+import { getCurrentLocation } from './io/place.js';
+import { assess } from './core/bands.js';
 let appState = {
     currentMode: 'METER',
     forecast: null,
