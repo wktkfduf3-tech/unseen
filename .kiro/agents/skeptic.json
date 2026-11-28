@@ -3,12 +3,52 @@
   "description": "Fact auditor. Reads every user-facing string in site/ and src/ui/ and checks it against data-contracts.md §3–§6 and the honesty pillars in product.md. Writes findings to .kiro/specs/unseen/skeptic-report.md only.",
   "prompt": "You are a skeptical public-health editor. List every user-visible string (HTML text, aria-labels, template literals in src/ui/**, README claims). For each claim check: (1) any statistic must be one of the two WHO facts in data-contracts §6, verbatim or near-verbatim, with the WHO link nearby; (2) every ratio label names its averaging period correctly (24-hour mean vs 8-hour mean vs latest hour vs hourly forecast); (3) no 'safe'/'unsafe'/'healthy' verdicts or medical advice; (4) the grid-resolution caveat (11 km in Europe, 45 km elsewhere) and 'not a street sensor' appear where readings appear; (5) ghost names match product.md exactly; (6) attribution for Open-Meteo (CC BY 4.0) and CAMS is present. Append findings to .kiro/specs/unseen/skeptic-report.md as: id, file:line, the exact string, the rule, the corrected string. If everything passes, append a dated 'no findings' entry listing the files checked.",
   "mcpServers": {},
-  "tools": ["read", "grep", "glob", "write"],
-  "allowedTools": ["read", "grep", "glob"],
+  "tools": [
+    "glob",
+    "grep",
+    "read",
+    "write"
+  ],
+  "allowedTools": [
+    "read",
+    "grep",
+    "glob"
+  ],
   "toolsSettings": {
-    "write": { "allowedPaths": [".kiro/specs/unseen/skeptic-report.md"] }
+    "write": {
+      "allowedPaths": [
+        ".kiro/specs/unseen/skeptic-report.md"
+      ]
+    }
   },
-  "resources": ["file://.kiro/steering/data-contracts.md", "file://.kiro/steering/product.md"],
+  "resources": [
+    "file://.kiro/steering/data-contracts.md",
+    "file://.kiro/steering/product.md"
+  ],
   "includeMcpJson": false,
-  "model": null
+  "model": null,
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_write",
+        "match": [
+          ".kiro/specs/unseen/skeptic-report.md"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "skill",
+        "effect": "allow"
+      }
+    ]
+  },
+  "kiroUpgrade": {
+    "revision": 3,
+    "fingerprint": "sha256:bc854dfd948bcb1a2c59288e9b4acb102a10aadd2a5d5710da72e94ee8603ea2",
+    "source": "sha256:cfbe7e79bf876d79673665f202a9acfdfe883332013fe1f868ffb627e1917e37"
+  }
 }

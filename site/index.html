@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNSEEN</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="app">
+    <div id="mode-dial" role="tablist" aria-label="Instrument mode">
+      <button id="meter-tab" role="tab" aria-selected="false" aria-controls="meter-panel">Meter</button>
+      <button id="clicker-tab" role="tab" aria-selected="false" aria-controls="clicker-panel">Clicker</button>
+      <button id="spiritbox-tab" role="tab" aria-selected="false" aria-controls="spiritbox-panel">Spirit Box</button>
+      <button id="log-tab" role="tab" aria-selected="false" aria-controls="log-panel">Log</button>
+      <button id="bestiary-tab" role="tab" aria-selected="false" aria-controls="bestiary-panel">Bestiary</button>
+    </div>
+    
+    <div id="panels">
+      <section id="meter-panel" role="tabpanel" aria-labelledby="meter-tab" hidden></section>
+      <section id="clicker-panel" role="tabpanel" aria-labelledby="clicker-tab" hidden></section>
+      <section id="spiritbox-panel" role="tabpanel" aria-labelledby="spiritbox-tab" hidden></section>
+      <section id="log-panel" role="tabpanel" aria-labelledby="log-tab" hidden></section>
+      <section id="bestiary-panel" role="tabpanel" aria-labelledby="bestiary-tab" hidden></section>
+    </div>
+  </main>
+  
+  <div id="aria-live" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+  
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
