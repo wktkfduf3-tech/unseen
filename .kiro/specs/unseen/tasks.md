@@ -36,7 +36,7 @@ Sequence: contracts and pure core, then the fixture tool, then the instrument. C
   - `trailingMean`, `quietWindow` with awake hours and UV hours, `windowIcs`. Properties P4 (brute-force oracle), P5, P10.
   - _Requirements: 5.3–5.5_
 
-- [ ] 8. Clicks and rng — `src/core/clicks.ts`, `src/core/rng.ts`
+- [x] 8. Clicks and rng — `src/core/clicks.ts`, `src/core/rng.ts`
   - `clickRate`, `scheduleClicks`, mulberry32. Property P6.
   - _Requirements: 4.1_
 
