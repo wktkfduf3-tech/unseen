@@ -1,0 +1,47 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Core properties on save",
+      "description": "When a pure core module or a test changes, run vitest so fast-check counterexamples appear immediately.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)(src/core/.*\\.ts|test/.*\\.test\\.ts)$",
+      "action": {
+        "type": "command",
+        "command": "node scripts/kiro-hook.mjs core-properties -- npx vitest run --reporter=dot"
+      },
+      "timeout": 180
+    },
+    {
+      "name": "Contract check on IO edits",
+      "description": "Any edit to the API layer re-checks that only fields listed in data-contracts.md are used.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)src/(io|core)/.*\\.ts$",
+      "action": {
+        "type": "command",
+        "command": "node scripts/kiro-hook.mjs contract-check -- node scripts/check-contracts.mjs"
+      },
+      "timeout": 60
+    },
+    {
+      "name": "Full gate before stopping",
+      "description": "Before ending a turn: typecheck/build, full tests, contract check and the 120 KB budget.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "node scripts/kiro-hook.mjs full-gate -- npm run build --silent && npx vitest run --reporter=dot && node scripts/check-contracts.mjs && node scripts/check-budget.mjs"
+      },
+      "timeout": 300
+    },
+    {
+      "name": "Skeptic reminder on copy edits",
+      "description": "When user-facing copy changes, remind the agent of the two allowed statistics and the averaging-period labels.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)(src/ui/.*\\.ts|site/index\\.html)$",
+      "action": {
+        "type": "agent",
+        "prompt": "User-facing copy changed. Re-check it against data-contracts.md §3 and §6: only the two WHO facts may appear as statistics, every ratio names its averaging period (past 24-hour average, past 8-hour average, latest hour, or hourly forecast), and no safe/unsafe verdicts. Fix before continuing."
+      }
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "fixtures": {
+      "command": "node",
+      "args": ["tools/fixture-mcp/server.mjs"],
+      "disabled": true
+    }
+  }
+}
