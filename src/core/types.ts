@@ -74,7 +74,7 @@ export type UVBand = 0 | 1 | 2 | 3 | 4 | null;
 
 /** Assessed hazard with ratio and band */
 export interface Hazard {
-  pollutant: 'pm2_5' | 'pm10' | 'nitrogen_dioxide' | 'ozone' | 'uv_index';
+  pollutant: string; // actual field name from API (e.g., 'pm2_5', 'nitrogen_dioxide')
   latest: number | null;
   ratio: number | null; // current value / reference level
   band: Band | UVBand;

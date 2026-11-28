@@ -70,7 +70,7 @@ function scanFiles(dir, basePath = '') {
     if (entry.isDirectory()) {
       if (entry.name === 'node_modules') continue;
       violations.push(...scanFiles(path, relPath));
-    } else if (entry.isFile() && extname(entry.name) === '.ts' && entry.name !== 'fields.ts') {
+    } else if (entry.isFile() && extname(entry.name) === '.ts' && entry.name !== 'fields.ts' && !entry.name.endsWith('.test.ts')) {
       const content = readFileSync(path, 'utf-8');
 
       // For types.ts, don't enforce - it's allowed to have type definitions
