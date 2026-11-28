@@ -355,11 +355,37 @@ footer {
   border-color: rgba(125, 255, 155, 0.5);
 }
 
+/* Passed cells get a dim green fill */
+.hour-slot.active {
+  background: rgba(125, 255, 155, 0.25);
+  border-color: rgba(125, 255, 155, 0.35);
+}
+
+/* Sweep front gets a brighter outline, only when not in reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .hour-slot.front {
+    box-shadow: 0 0 0 2px rgba(125, 255, 155, 0.9) inset;
+    background: rgba(125, 255, 155, 0.4);
+    border-color: rgba(125, 255, 155, 0.8);
+  }
+}
+
 .hour-slot.locked {
   background: var(--band-0);
   border-color: var(--band-0);
   color: var(--body);
   font-weight: bold;
+  box-shadow: 0 0 12px rgba(125, 255, 155, 0.6);
+}
+
+/* locked takes precedence over active and front */
+.hour-slot.locked.active,
+.hour-slot.locked.front {
+  background: var(--band-0);
+  border-color: var(--band-0);
+  color: var(--body);
+  font-weight: bold;
+  box-shadow: 0 0 12px rgba(125, 255, 155, 0.6);
 }
 
 .window-info {

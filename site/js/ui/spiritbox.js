@@ -112,14 +112,21 @@ function updateDialSweep(progress) {
         return; // Don't sweep if locked
     }
     const slots = document.querySelectorAll('.hour-slot');
+    const totalSlots = slots.length;
+    const currentFrontIndex = Math.floor(progress * totalSlots);
     slots.forEach((slot, idx) => {
-        if (idx < progress * slots.length) {
+        if (idx < currentFrontIndex) {
             slot.classList.add('active');
+            slot.classList.remove('front');
         }
         else {
-            slot.classList.remove('active');
+            slot.classList.remove('active', 'front');
         }
     });
+    // Add front highlight to the current sweep front cell (only if not in reduced motion)
+    if (!prefersReducedMotion() && currentFrontIndex < totalSlots) {
+        slots[currentFrontIndex].classList.add('front');
+    }
 }
 /**
  * Find and display the quiet window
