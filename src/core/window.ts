@@ -3,7 +3,7 @@
  * Pure functions for computing trailing means and searching for quiet windows
  */
 
-import type { Forecast, Band, Hazard } from './types';
+import type { Forecast, Band } from './types';
 import { assess } from './bands';
 
 /**
@@ -53,7 +53,7 @@ export interface Window {
   hours: number;
   worstBand: Band;
   maxRatio: number;
-  worstHazard: Hazard;
+  worstHazard: string; // Pollutant name string, e.g., "pm2_5", "ozone"
 }
 
 /**
@@ -131,7 +131,7 @@ export function quietWindow(
     // Compute worst band and max ratio over this window
     let worstBand: Band = null;
     let maxRatio = 0;
-    let worstHazard: Hazard | null = null;
+    let worstHazard: string | null = null;
     let hasNonNull = false;
 
     for (let i = startIndex; i < startIndex + hours; i++) {
@@ -174,7 +174,7 @@ export function quietWindow(
         // Update worst band and max ratio
         if (w.band !== null && (worstBand === null || (w.band as number) > (worstBand as number))) {
           worstBand = w.band;
-          worstHazard = w.pollutant as Hazard;
+          worstHazard = w.pollutant;
         }
         if (w.ratio !== null && w.ratio > maxRatio) {
           maxRatio = w.ratio;
