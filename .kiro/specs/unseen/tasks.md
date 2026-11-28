@@ -32,7 +32,7 @@ Sequence: contracts and pure core, then the fixture tool, then the instrument. C
   - Then, in the next session, **use the `fixtures` MCP tool** to record at least four places: `seoul-<date>`, `delhi-<date>`, `london-<date>`, `los-angeles-<date>`. Add the integration test that parses every fixture.
   - _Requirements: 8.1, 8.3_
 
-- [ ] 7. Quiet window and averages — `src/core/window.ts`
+- [x] 7. Quiet window and averages — `src/core/window.ts`
   - `trailingMean`, `quietWindow` with awake hours and UV hours, `windowIcs`. Properties P4 (brute-force oracle), P5, P10.
   - _Requirements: 5.3–5.5_
 
