@@ -7,7 +7,7 @@ import { initMeter, updateMeter } from './ui/meter';
 import { initClicker, updateClicker, stopClicker } from './ui/clicker';
 import { initSpiritBox, updateSpiritBox, startSweep, stopSpiritBox } from './ui/spiritbox';
 import { initBestiary } from './ui/bestiary';
-import { initFieldLog, logEncounter, updateFieldLog } from './ui/fieldlog';
+import { initFieldLog, logEncounter, logCurrentEncounter, updateFieldLog, setCurrentContext } from './ui/fieldlog';
 import { getForecast } from './io/api';
 import { getCurrentLocation, searchPlaces } from './io/place';
 import { assess } from './core/bands';
@@ -132,6 +132,9 @@ function updateAssessment(): void {
 
   // Create a simple assessment
   appState.assessment = assess(current, hourly, appState.nowIndex);
+  
+  // Update field log context with current state
+  setCurrentContext(appState.place, appState.lat, appState.lon, appState.assessment);
 }
 
 /**

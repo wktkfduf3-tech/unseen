@@ -69,10 +69,14 @@ function getAudioContext(): AudioContext {
 
 /**
  * Create a noise buffer for static
+ * @param ctx AudioContext
+ * @param durationSeconds Duration in seconds (clamped to max 10 seconds)
  */
-function createNoiseBuffer(ctx: AudioContext, duration: number = 0.5): AudioBuffer {
+function createNoiseBuffer(ctx: AudioContext, durationSeconds: number = 2): AudioBuffer {
   const sampleRate = ctx.sampleRate;
-  const length = sampleRate * duration;
+  // Clamp to max 10 seconds to avoid huge buffers
+  const clampedDuration = Math.min(Math.max(durationSeconds, 0.1), 10);
+  const length = sampleRate * clampedDuration;
   const noiseBuffer = ctx.createBuffer(1, length, sampleRate);
   const data = noiseBuffer.getChannelData(0);
 
@@ -277,8 +281,8 @@ export function startSweep(forecast: Forecast, nowIndex: number): void {
       ctx.resume();
     }
 
-    // Create noise buffer
-    const noiseBuffer = createNoiseBuffer(ctx, 48 * 3600); // 48 hours max
+    // Create noise buffer (2 seconds, will loop for 48-hour sweep)
+    const noiseBuffer = createNoiseBuffer(ctx, 2);
     spiritboxState.noiseSource = ctx.createBufferSource();
     spiritboxState.noiseSource.buffer = noiseBuffer;
     spiritboxState.noiseSource.loop = true;

@@ -103,9 +103,13 @@ export interface LogEntry {
   latitude: number;
   longitude: number;
   pm2_5: number | null;
+  pm2_5_ratio: number | null;
   pm10: number | null;
+  pm10_ratio: number | null;
   nitrogen_dioxide: number | null;
+  nitrogen_dioxide_ratio: number | null;
   ozone: number | null;
+  ozone_ratio: number | null;
   uv_index: number | null;
   worstHazard: string;
 }

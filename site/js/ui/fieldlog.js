@@ -3,7 +3,21 @@
  * Requirements: 7.1–7.3, 12.1–12.3
  */
 import { toCsv } from '../core/log.js';
+import { GHOST_NAMES } from '../core/ghosts.js';
 const STORAGE_KEY = 'unseen-fieldlog-entries';
+let currentLocation = 'Unknown';
+let currentLatitude = 0;
+let currentLongitude = 0;
+let currentAssessment = null;
+/**
+ * Set the current location and assessment (called from main.ts)
+ */
+export function setCurrentContext(location, latitude, longitude, assessment) {
+    currentLocation = location;
+    currentLatitude = latitude;
+    currentLongitude = longitude;
+    currentAssessment = assessment;
+}
 /**
  * Load entries from localStorage
  */
@@ -97,7 +111,7 @@ export function initFieldLog() {
     const clearBtn = document.getElementById('clear-log-btn');
     if (logBtn) {
         logBtn.addEventListener('click', () => {
-            logCurrentEncounter();
+            logCurrentEncounter(currentLocation, currentLatitude, currentLongitude, currentAssessment);
         });
     }
     if (exportBtn) {
@@ -146,15 +160,39 @@ export function logEncounter(location, latitude, longitude, pm2_5, pm2_5_ratio, 
     }
 }
 /**
- * Log the current reading
+ * Log the current reading from assessment data
  */
-function logCurrentEncounter() {
-    // This will be called from main.ts with actual assessment data
-    // For now, just show a message
-    const ariaLive = document.getElementById('aria-live');
-    if (ariaLive) {
-        ariaLive.textContent = 'Encounter logged';
+export function logCurrentEncounter(location, latitude, longitude, assessment // Assessment type
+) {
+    if (!assessment || !assessment.hazards) {
+        console.warn('No assessment available to log');
+        return;
     }
+    // Extract hazard values
+    const hazards = {};
+    assessment.hazards.forEach((h) => {
+        hazards[h.pollutant] = h;
+    });
+    logEncounter(location, latitude, longitude, hazards.pm2_5?.latest ?? null, hazards.pm2_5?.ratio ?? null, hazards.pm10?.latest ?? null, hazards.pm10?.ratio ?? null, hazards.nitrogen_dioxide?.latest ?? null, hazards.nitrogen_dioxide?.ratio ?? null, hazards.ozone?.latest ?? null, hazards.ozone?.ratio ?? null, hazards.uv_index?.latest ?? null, assessment.worst?.pollutant ? (() => {
+        const ghost = GHOST_NAMES[assessment.worst.pollutant] || assessment.worst.pollutant;
+        const bandWord = getBandWord(assessment.worst.band);
+        return `${ghost} — ${bandWord}`;
+    })() : 'Unknown');
+}
+/**
+ * Get a word for a band
+ */
+function getBandWord(band) {
+    if (band === null)
+        return 'no reading';
+    const words = {
+        0: 'quiet',
+        1: 'stirring',
+        2: 'restless',
+        3: 'haunting',
+        4: 'screaming',
+    };
+    return words[band] ?? 'unknown';
 }
 /**
  * Export field log as CSV

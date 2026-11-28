@@ -6,7 +6,7 @@ import { initMeter, updateMeter } from './ui/meter.js';
 import { initClicker, updateClicker, stopClicker } from './ui/clicker.js';
 import { initSpiritBox, updateSpiritBox, stopSpiritBox } from './ui/spiritbox.js';
 import { initBestiary } from './ui/bestiary.js';
-import { initFieldLog, updateFieldLog } from './ui/fieldlog.js';
+import { initFieldLog, updateFieldLog, setCurrentContext } from './ui/fieldlog.js';
 import { getForecast } from './io/api.js';
 import { getCurrentLocation } from './io/place.js';
 import { assess } from './core/bands.js';
@@ -109,6 +109,8 @@ function updateAssessment() {
     const hourly = appState.forecast.hourly;
     // Create a simple assessment
     appState.assessment = assess(current, hourly, appState.nowIndex);
+    // Update field log context with current state
+    setCurrentContext(appState.place, appState.lat, appState.lon, appState.assessment);
 }
 /**
  * Update all UI components
