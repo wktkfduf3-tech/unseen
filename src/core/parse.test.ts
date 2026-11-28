@@ -226,4 +226,36 @@ describe('parse', () => {
       expect(() => parseGeocodingResponse(response)).toThrow(ContractError);
     });
   });
+
+  describe('integration with fixtures', () => {
+    it('P7: should parse all recorded fixture files without error', async () => {
+      // Import fixture files
+      const fixtures = await Promise.all([
+        import('../../site/fixtures/seoul-2026-11-29.json', { assert: { type: 'json' } }).then(m => m.default),
+        import('../../site/fixtures/delhi-2026-11-29.json', { assert: { type: 'json' } }).then(m => m.default),
+        import('../../site/fixtures/london-2026-11-29.json', { assert: { type: 'json' } }).then(m => m.default),
+        import('../../site/fixtures/los-angeles-2026-11-29.json', { assert: { type: 'json' } }).then(m => m.default),
+      ]);
+
+      for (const fixture of fixtures) {
+        expect(() => parseForecast(fixture)).not.toThrow();
+        const result = parseForecast(fixture);
+        
+        // Verify structure
+        expect(result).toHaveProperty('latitude');
+        expect(result).toHaveProperty('longitude');
+        expect(result).toHaveProperty('timezone');
+        expect(result).toHaveProperty('current');
+        expect(result).toHaveProperty('hourly');
+        
+        // Verify hourly array alignment
+        expect(result.hourly.time.length).toBe(96);
+        expect(result.hourly.pm2_5.length).toBe(96);
+        expect(result.hourly.pm10.length).toBe(96);
+        expect(result.hourly.nitrogen_dioxide.length).toBe(96);
+        expect(result.hourly.ozone.length).toBe(96);
+        expect(result.hourly.uv_index.length).toBe(96);
+      }
+    });
+  });
 });

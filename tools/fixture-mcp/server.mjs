@@ -11,7 +11,7 @@
 
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import { CallToolRequestSchema } from '@modelcontextprotocol/sdk/types.js';
+import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, statSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -28,6 +28,50 @@ if (!existsSync(fixturesDir)) {
 const server = new Server({
   name: 'unseen-fixtures',
   version: '1.0.0',
+  capabilities: {
+    tools: {},
+  },
+});
+
+// Register tools listing
+server.setRequestHandler(ListToolsRequestSchema, async () => {
+  return {
+    tools: [
+      {
+        name: 'record_fixture',
+        description: 'Record a live API response as a fixture file',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            latitude: { type: 'number', description: 'Latitude in decimal degrees' },
+            longitude: { type: 'number', description: 'Longitude in decimal degrees' },
+            name: { type: 'string', description: 'Fixture name (without .json)' },
+          },
+          required: ['latitude', 'longitude', 'name'],
+        },
+      },
+      {
+        name: 'list_fixtures',
+        description: 'List all recorded fixture files',
+        inputSchema: {
+          type: 'object',
+          properties: {},
+        },
+      },
+      {
+        name: 'diff_contract',
+        description: 'Check if live response matches data-contracts.md',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            latitude: { type: 'number', description: 'Latitude in decimal degrees' },
+            longitude: { type: 'number', description: 'Longitude in decimal degrees' },
+          },
+          required: ['latitude', 'longitude'],
+        },
+      },
+    ],
+  };
 });
 
 /**

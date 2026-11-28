@@ -25,7 +25,7 @@ Sequence: contracts and pure core, then the fixture tool, then the instrument. C
   - `airUrl`, `geoUrl` (P9), `getForecast` with the 30-min `sessionStorage` cache, geolocation and geocoding.
   - _Requirements: 1.1–1.4, 2.6, 9.5_
 
-- [ ] 6. Build the fixture MCP server, register it, and record real fixtures
+- [x] 6. Build the fixture MCP server, register it, and record real fixtures
   - `tools/fixture-mcp/server.mjs` with `record_fixture` and `list_fixtures`. Enable its entry in `.kiro/settings/mcp.json` (`"disabled": false`). MCP servers load when a session starts, so stop after this sub-step. The next session continues from the recording step.
   - Add a second tool, `diff_contract({latitude, longitude})`. It fetches live and reports fields present in the response but missing from data-contracts.md, and the reverse.
   - **Never write fixture files by hand.** If the MCP tool is unavailable, stop and report it.

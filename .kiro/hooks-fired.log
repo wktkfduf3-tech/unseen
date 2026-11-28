@@ -34,3 +34,6 @@
 2026-11-28T21:37:51.474Z contract-check 1 41ms
 2026-11-28T21:38:02.421Z contract-check 1 39ms
 2026-11-28T21:38:20.966Z contract-check 1 62ms
+2026-11-28T21:40:24.443Z full-gate 0 878ms
+2026-11-28T21:41:54.776Z core-properties 0 13364ms
+2026-11-28T21:41:54.904Z contract-check 0 75ms
