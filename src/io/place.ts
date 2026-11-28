@@ -2,29 +2,47 @@
  * Geolocation and geocoding search
  */
 
-import { searchPlaces } from './api';
+import { searchPlaces as apiSearchPlaces } from './api';
 import type { GeocodingResult } from '../core/types';
+
+export interface LocationData {
+  latitude: number;
+  longitude: number;
+  place: string;
+}
 
 /**
  * Get the user's current location via Geolocation API
- * Returns [latitude, longitude] or null if unavailable
+ * Returns location data or uses a default
  */
-export async function getCurrentLocation(): Promise<[number, number] | null> {
+export async function getCurrentLocation(): Promise<LocationData> {
   if (!navigator.geolocation) {
-    return null;
+    return {
+      latitude: 51.5,
+      longitude: -0.1,
+      place: 'London',
+    };
   }
 
   return new Promise((resolve) => {
     navigator.geolocation.getCurrentPosition(
       (position) => {
         const { latitude, longitude } = position.coords;
-        resolve([latitude, longitude]);
+        resolve({
+          latitude,
+          longitude,
+          place: `${latitude.toFixed(2)}, ${longitude.toFixed(2)}`,
+        });
       },
       () => {
-        // Permission denied or error
-        resolve(null);
+        // Permission denied or error - use default
+        resolve({
+          latitude: 51.5,
+          longitude: -0.1,
+          place: 'London',
+        });
       },
-      { timeout: 5000 }
+      { timeout: 8000, maximumAge: 600000 }
     );
   });
 }
@@ -32,8 +50,8 @@ export async function getCurrentLocation(): Promise<[number, number] | null> {
 /**
  * Search for a place by name
  */
-export async function searchPlace(query: string): Promise<GeocodingResult[]> {
-  return searchPlaces(query);
+export async function searchPlaces(query: string): Promise<GeocodingResult[]> {
+  return apiSearchPlaces(query);
 }
 
 /**

@@ -1,17 +1,16 @@
 /**
  * Field log UI — encounter storage and CSV export
- * Requirements: 7.1–7.3
+ * Requirements: 7.1–7.3, 12.1–12.3
  */
 /**
  * Initialize the field log view
- * Shows stored encounters, newest first
  */
 export declare function initFieldLog(): void;
 /**
  * Save a new encounter to the field log
  */
-export declare function logEncounter(location: string, latitude: number, longitude: number, reading: any, ratios: any, worstHazard: string): void;
+export declare function logEncounter(location: string, latitude: number, longitude: number, pm2_5: number | null, pm2_5_ratio: number | null, pm10: number | null, pm10_ratio: number | null, nitrogen_dioxide: number | null, nitrogen_dioxide_ratio: number | null, ozone: number | null, ozone_ratio: number | null, uv_index: number | null, worstHazard: string): void;
 /**
- * Export field log as CSV
+ * Update field log display
  */
-export declare function exportCsv(): void;
+export declare function updateFieldLog(): void;

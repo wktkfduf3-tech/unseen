@@ -1,30 +1,42 @@
 /**
  * Geolocation and geocoding search
  */
-import { searchPlaces } from './api';
+import { searchPlaces as apiSearchPlaces } from './api';
 /**
  * Get the user's current location via Geolocation API
- * Returns [latitude, longitude] or null if unavailable
+ * Returns location data or uses a default
  */
 export async function getCurrentLocation() {
     if (!navigator.geolocation) {
-        return null;
+        return {
+            latitude: 51.5,
+            longitude: -0.1,
+            place: 'London',
+        };
     }
     return new Promise((resolve) => {
         navigator.geolocation.getCurrentPosition((position) => {
             const { latitude, longitude } = position.coords;
-            resolve([latitude, longitude]);
+            resolve({
+                latitude,
+                longitude,
+                place: `${latitude.toFixed(2)}, ${longitude.toFixed(2)}`,
+            });
         }, () => {
-            // Permission denied or error
-            resolve(null);
-        }, { timeout: 5000 });
+            // Permission denied or error - use default
+            resolve({
+                latitude: 51.5,
+                longitude: -0.1,
+                place: 'London',
+            });
+        }, { timeout: 8000, maximumAge: 600000 });
     });
 }
 /**
  * Search for a place by name
  */
-export async function searchPlace(query) {
-    return searchPlaces(query);
+export async function searchPlaces(query) {
+    return apiSearchPlaces(query);
 }
 /**
  * Format a place for display
