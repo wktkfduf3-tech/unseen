@@ -2,6 +2,7 @@
  * Hazard meter UI — EMF-style 5-LED indicator
  * Requirements: 3.1–3.3, 9.2
  */
+import { GHOST_NAMES, GHOST_NATURE } from '../core/ghosts';
 function getBandColor(band) {
     if (band === null)
         return '#333333';
@@ -38,20 +39,6 @@ function getBandWord(band) {
     };
     return words[band];
 }
-const GHOST_NAMES = {
-    pm2_5: 'The Soot Wraith',
-    pm10: 'The Grit Phantom',
-    nitrogen_dioxide: 'The Tailpipe Specter',
-    ozone: 'The Afternoon Banshee',
-    uv_index: 'The Noon Ghoul',
-};
-const GHOST_NATURE = {
-    pm2_5: 'Fine particles from combustion and other sources.',
-    pm10: 'Coarser particles such as dust and road wear.',
-    nitrogen_dioxide: 'A gas commonly released by fuel combustion.',
-    ozone: 'Forms from other gases in sunlight.',
-    uv_index: 'Solar ultraviolet radiation.',
-};
 let meterState = {
     assessment: null,
     needleAnimationId: null,

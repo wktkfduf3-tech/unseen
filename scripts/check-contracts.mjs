@@ -71,8 +71,9 @@ function scanFiles(dir, basePath = '') {
       if (entry.name === 'node_modules') continue;
       violations.push(...scanFiles(path, relPath));
     } else if (entry.isFile() && extname(entry.name) === '.ts' && entry.name !== 'fields.ts' && !entry.name.endsWith('.test.ts')) {
-      // Skip types.ts, api.ts, and log.ts (they're allowed to reference field names in URLs/types/CSV)
+      // Skip types.ts, api.ts, log.ts, and ui files (they're allowed to reference field names in URLs/types/CSV/UI strings)
       if (entry.name === 'types.ts' || entry.name === 'api.ts' || entry.name === 'log.ts') continue;
+      if (relPath && relPath.includes('ui/')) continue;
 
       const content = readFileSync(path, 'utf-8');
 

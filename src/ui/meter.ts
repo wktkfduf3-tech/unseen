@@ -4,6 +4,7 @@
  */
 
 import type { Assessment } from '../core/types';
+import { GHOST_NAMES, GHOST_NATURE } from '../core/ghosts';
 
 type ShapeType = 'circle' | 'square' | 'triangle' | 'diamond' | 'cross' | 'dash';
 type BandNumber = 0 | 1 | 2 | 3 | 4;
@@ -43,22 +44,6 @@ function getBandWord(band: BandNumber | null): string {
   };
   return words[band];
 }
-
-const GHOST_NAMES: Record<string, string> = {
-  pm2_5: 'The Soot Wraith',
-  pm10: 'The Grit Phantom',
-  nitrogen_dioxide: 'The Tailpipe Specter',
-  ozone: 'The Afternoon Banshee',
-  uv_index: 'The Noon Ghoul',
-};
-
-const GHOST_NATURE: Record<string, string> = {
-  pm2_5: 'Fine particles from combustion and other sources.',
-  pm10: 'Coarser particles such as dust and road wear.',
-  nitrogen_dioxide: 'A gas commonly released by fuel combustion.',
-  ozone: 'Forms from other gases in sunlight.',
-  uv_index: 'Solar ultraviolet radiation.',
-};
 
 interface MeterState {
   assessment: Assessment | null;
