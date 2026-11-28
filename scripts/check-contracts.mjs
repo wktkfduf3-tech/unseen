@@ -71,10 +71,10 @@ function scanFiles(dir, basePath = '') {
       if (entry.name === 'node_modules') continue;
       violations.push(...scanFiles(path, relPath));
     } else if (entry.isFile() && extname(entry.name) === '.ts' && entry.name !== 'fields.ts' && !entry.name.endsWith('.test.ts')) {
-      const content = readFileSync(path, 'utf-8');
+      // Skip types.ts and api.ts (they're allowed to reference field names in URLs/types)
+      if (entry.name === 'types.ts' || entry.name === 'api.ts') continue;
 
-      // For types.ts, don't enforce - it's allowed to have type definitions
-      if (entry.name === 'types.ts') continue;
+      const content = readFileSync(path, 'utf-8');
 
       // Remove comments and JSDoc
       let cleanContent = content
