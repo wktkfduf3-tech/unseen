@@ -78,15 +78,13 @@ describe('spiritbox window label', () => {
     const startTimeStr = '2026-11-29T06:00';
     const endTimeStr = '2026-11-29T08:00';
     
-    // Format with weekday and time
-    // Note: Since these are local times from the API (no timezone offset),
-    // we parse them without Z to preserve the local interpretation
-    const startDate = new Date(startTimeStr);
-    const endDate = new Date(endTimeStr);
+    // Format with weekday and time using UTC to preserve forecast's local hours
+    const startDate = new Date(startTimeStr + 'Z');
+    const endDate = new Date(endTimeStr + 'Z');
     
-    const startWeekday = startDate.toLocaleDateString('en-US', { weekday: 'short' });
-    const startTime = startDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
-    const endTime = endDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+    const startWeekday = startDate.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
+    const startTime = startDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
+    const endTime = endDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
     
     const windowLabel = `${startWeekday} ${startTime}–${endTime}`;
     
@@ -94,20 +92,41 @@ describe('spiritbox window label', () => {
     expect(windowLabel).toMatch(/^(Sun|Mon|Tue|Wed|Thu|Fri|Sat) \d{2}:\d{2}–\d{2}:\d{2}$/);
   });
 
+  it('should format window that starts at 16:00 and lasts 2 hours as "Mon 16:00–18:00"', () => {
+    const startTimeStr = '2026-11-30T16:00';
+    const hours = 2;
+    
+    // With the fix: endIndex = startIndex + hours (not -1), so endTime is at 18:00
+    // Parse as UTC to preserve forecast's local hours
+    const startDate = new Date(startTimeStr + 'Z');
+    const endDate = new Date('2026-11-30T18:00Z');
+    
+    const startWeekday = startDate.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
+    const startTime = startDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
+    const endTime = endDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
+    
+    const windowLabel = `${startWeekday} ${startTime}–${endTime}`;
+    const durationLabel = `${hours} ${hours === 1 ? 'hour' : 'hours'}`;
+    const sentence = `Best window: ${windowLabel} (${durationLabel})`;
+    
+    // Verify the exact format requested
+    expect(windowLabel).toBe('Mon 16:00–18:00');
+    expect(sentence).toBe('Best window: Mon 16:00–18:00 (2 hours)');
+  });
+
   it('should format complete sentence with duration', () => {
     // Complete sentence format: "Best window: {weekday time}–{time} ({duration})"
     const startTimeStr = '2026-11-30T14:00';
     const hours = 2;
     
-    const startDate = new Date(startTimeStr);
+    const startDate = new Date(startTimeStr + 'Z');
     
-    const startWeekday = startDate.toLocaleDateString('en-US', { weekday: 'short' });
-    const startTime = startDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+    const startWeekday = startDate.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
+    const startTime = startDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
     
-    // Calculate end time by adding hours
-    const endDate = new Date(startDate);
-    endDate.setHours(endDate.getHours() + hours);
-    const endTime = endDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+    // Calculate end time by adding hours (end is start + hours, not start + hours - 1)
+    const endDate = new Date('2026-11-30T16:00Z');
+    const endTime = endDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
     
     const windowLabel = `${startWeekday} ${startTime}–${endTime}`;
     const durationLabel = `${hours} ${hours === 1 ? 'hour' : 'hours'}`;

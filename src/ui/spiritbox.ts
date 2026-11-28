@@ -190,17 +190,19 @@ function displayQuietWindow(): void {
 
   // Get real local times from the forecast
   const startTimeStr = spiritboxState.forecast.hourly.time[best.startIndex];
-  const endIndex = Math.min(best.startIndex + best.hours - 1, spiritboxState.forecast.hourly.time.length - 1);
+  const endIndex = Math.min(best.startIndex + best.hours, spiritboxState.forecast.hourly.time.length - 1);
   const endTimeStr = spiritboxState.forecast.hourly.time[endIndex];
   
-  // Parse ISO local time strings (e.g., "2026-11-29T06:00")
-  const startDate = new Date(startTimeStr + ':00Z'); // Add seconds for valid ISO
-  const endDate = new Date(endTimeStr + ':00Z');
+  // Parse ISO local time strings (e.g., "2026-11-29T06:00") as UTC to preserve forecast's local hours
+  // The forecast.hourly.time values are local wall-clock strings without timezone offset.
+  // Using UTC prevents shifting into browser's timezone.
+  const startDate = new Date(startTimeStr + 'Z');
+  const endDate = new Date(endTimeStr + 'Z');
   
-  // Format with weekday and time
-  const startWeekday = startDate.toLocaleDateString('en-US', { weekday: 'short' });
-  const startTime = startDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
-  const endTime = endDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+  // Format with weekday and time using UTC to show forecast's local hours
+  const startWeekday = startDate.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
+  const startTime = startDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
+  const endTime = endDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
   
   const windowLabel = `${startWeekday} ${startTime}–${endTime}`;
   const durationLabel = `${best.hours} ${best.hours === 1 ? 'hour' : 'hours'}`;
