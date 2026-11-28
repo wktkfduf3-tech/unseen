@@ -24,6 +24,11 @@ Response fields we read (exact names). All numeric values may be `null`:
 - `hourly.time[]` (96 ISO local times: yesterday + 3 forecast days) and `hourly.<same five variables>[]`, aligned by index. `nowIndex` = the index of `current.time` truncated to the hour.
 - `current_units`, `hourly_units`: we display units from here, but we compute in µg/m³ as listed.
 
+Response fields in the envelope (may be ignored by code):
+- `generationtime_ms` (generation time in milliseconds)
+- `timezone_abbreviation` (e.g., "KST")
+- `elevation` (location elevation in meters)
+
 CORS: the API responds with `access-control-allow-origin: *`, so we call it straight from the browser.
 Attribution (shown in the footer and the about panel): "Air quality: Open-Meteo.com (CC BY 4.0), based on Copernicus Atmosphere Monitoring Service (CAMS) forecasts."
 Use: free for non-commercial use. Cache responses for 30 minutes per rounded location (2 decimals) in `sessionStorage`. Never poll faster.

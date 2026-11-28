@@ -25,13 +25,17 @@ if (!existsSync(fixturesDir)) {
 }
 
 // Initialize MCP server
-const server = new Server({
-  name: 'unseen-fixtures',
-  version: '1.0.0',
-  capabilities: {
-    tools: {},
+const server = new Server(
+  {
+    name: 'unseen-fixtures',
+    version: '1.0.0',
   },
-});
+  {
+    capabilities: {
+      tools: {},
+    },
+  }
+);
 
 // Register tools listing
 server.setRequestHandler(ListToolsRequestSchema, async () => {
