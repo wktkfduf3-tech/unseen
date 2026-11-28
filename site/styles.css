@@ -33,13 +33,19 @@ html, body {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 440px;
+  max-width: 92vw;
   height: 100vh;
   margin: 0 auto;
   background: linear-gradient(135deg, var(--body) 0%, #232527 100%);
   border: 2px solid var(--bezel);
   box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.3);
   position: relative;
+}
+
+@media (min-width: 600px) {
+  #app {
+    max-width: 460px;
+  }
 }
 
 #mode-dial {
@@ -129,33 +135,94 @@ footer {
   padding: 0 8px;
 }
 
-.meter-faceplate {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 320 / 480;
-  border-radius: 2px;
+.meter-worst-card {
+  margin: 8px 0;
 }
 
-.meter-faceplate text {
-  font-family: system-ui, -apple-system, sans-serif;
+.worst-card {
+  border: 2px solid var(--display-fg);
+  border-radius: 4px;
+  padding: 12px;
+  background: rgba(125, 255, 155, 0.05);
+}
+
+.worst-card-title {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.worst-card-nature {
   font-size: 10px;
-  fill: #666;
+  color: #999;
+  margin-bottom: 8px;
+  line-height: 1.3;
 }
 
-.led-segment {
-  cursor: pointer;
-  transition: filter 0.2s ease;
+.worst-card-reading {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-bottom: 6px;
 }
 
-.led-segment:hover circle,
-.led-segment:hover rect,
-.led-segment:hover polygon {
-  filter: brightness(1.2);
+.worst-card-value {
+  font-size: 20px;
+  font-weight: bold;
+  font-family: monospace;
+  color: var(--display-fg);
 }
 
-#meter-needle {
-  transition: transform 0.3s ease-out;
-  transform-origin: 0 0;
+.worst-card-unit {
+  font-size: 11px;
+  color: #999;
+}
+
+.worst-card-ratio {
+  font-size: 10px;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.worst-card-state {
+  font-size: 11px;
+  color: #999;
+  font-style: italic;
+}
+
+.meter-bars-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.meter-bar {
+  display: grid;
+  grid-template-columns: 50px 1fr auto;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  background: rgba(125, 255, 155, 0.05);
+  border: 1px solid rgba(125, 255, 155, 0.2);
+  border-radius: 2px;
+  font-size: 11px;
+}
+
+.meter-bar-label {
+  color: #999;
+  font-weight: 600;
+  text-align: left;
+}
+
+.meter-bar-value {
+  color: var(--display-fg);
+  font-family: monospace;
+  text-align: left;
+}
+
+.meter-bar-ratio {
+  font-weight: bold;
+  text-align: right;
 }
 
 @media (prefers-reduced-motion: reduce) {

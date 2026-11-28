@@ -25,6 +25,7 @@ interface AppState {
   lon: number;
   isFixtureMode: boolean;
   fixtureName: string | null;
+  fixtures: { name: string; displayName: string }[];
 }
 
 /**
@@ -48,6 +49,12 @@ let appState: AppState = {
   lon: 0,
   isFixtureMode: false,
   fixtureName: null,
+  fixtures: [
+    { name: 'seoul-2026-11-29', displayName: 'Seoul' },
+    { name: 'delhi-2026-11-29', displayName: 'Delhi' },
+    { name: 'london-2026-11-29', displayName: 'London' },
+    { name: 'los-angeles-2026-11-29', displayName: 'Los Angeles' },
+  ],
 };
 
 /**
@@ -61,13 +68,19 @@ function getFixtureName(): string | null {
 /**
  * Load a fixture by name
  */
-async function loadFixture(name: string): Promise<Forecast | null> {
+async function loadFixture(name: string): Promise<{ forecast: Forecast; place: string } | null> {
   try {
     const url = new URL(`fixtures/${name}.json`, document.baseURI);
     const response = await fetch(url.href);
     if (!response.ok) return null;
     const data = await response.json();
-    return data.response || data;
+    const forecast = data.response || data;
+    
+    // Extract place name from fixture name
+    const placeMatch = name.match(/^([a-z-]+)-\d{4}-\d{2}-\d{2}/);
+    const place = placeMatch ? placeMatch[1].split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') : 'Unknown';
+    
+    return { forecast, place };
   } catch (e) {
     console.error('Failed to load fixture', e);
     return null;
@@ -83,14 +96,31 @@ async function loadForecast(): Promise<void> {
     if (fixtureName) {
       appState.isFixtureMode = true;
       appState.fixtureName = fixtureName;
-      appState.forecast = await loadFixture(fixtureName);
+      const result = await loadFixture(fixtureName);
+      if (result) {
+        appState.forecast = result.forecast;
+        appState.place = result.place;
+        appState.lat = result.forecast.latitude;
+        appState.lon = result.forecast.longitude;
+      }
       
-      // Show fixture badge
+      // Show fixture badge and place selector
       const badge = document.getElementById('fixture-badge');
+      const placeSelector = document.getElementById('fixture-place-selector');
       if (badge) {
         const dateMatch = fixtureName.match(/\d{4}-\d{2}-\d{2}/);
         badge.textContent = `Recorded ${dateMatch ? dateMatch[0] : fixtureName}`;
         badge.style.display = 'inline-block';
+      }
+      if (placeSelector) {
+        placeSelector.style.display = 'block';
+        placeSelector.innerHTML = appState.fixtures.map(f => 
+          `<option value="${f.name}" ${f.name === fixtureName ? 'selected' : ''}>${f.displayName}</option>`
+        ).join('');
+        placeSelector.addEventListener('change', (e) => {
+          const newFixture = (e.target as HTMLSelectElement).value;
+          window.location.search = `?fixture=${newFixture}`;
+        });
       }
     } else {
       // Get location and fetch forecast
@@ -266,3 +296,4 @@ if (typeof document !== 'undefined') {
 // Export for testing
 export type { Mode };
 export { modeElementMap };
+

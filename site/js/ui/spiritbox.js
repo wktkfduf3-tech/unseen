@@ -152,22 +152,25 @@ function displayQuietWindow() {
             slot.classList.remove('locked', 'active');
         }
     });
-    // Display the window info
-    const startTime = spiritboxState.forecast.hourly.time[best.startIndex];
-    const endTime = spiritboxState.forecast.hourly.time[Math.min(best.startIndex + best.hours - 1, spiritboxState.forecast.hourly.time.length - 1)];
-    const startHour = startTime.slice(11, 13);
-    const endHour = endTime.slice(11, 13);
-    const alternatives = [
-        `${best.hours} quiet hours starting at ${startHour}:00`,
-        `Best window: ${startHour}:00–${endHour}:00`,
-        `${best.hours}-hour quiet window`,
-    ];
-    const alt = alternatives[Math.floor(Math.random() * alternatives.length)];
+    // Get real local times from the forecast
+    const startTimeStr = spiritboxState.forecast.hourly.time[best.startIndex];
+    const endIndex = Math.min(best.startIndex + best.hours - 1, spiritboxState.forecast.hourly.time.length - 1);
+    const endTimeStr = spiritboxState.forecast.hourly.time[endIndex];
+    // Parse ISO local time strings (e.g., "2026-11-29T06:00")
+    const startDate = new Date(startTimeStr + ':00Z'); // Add seconds for valid ISO
+    const endDate = new Date(endTimeStr + ':00Z');
+    // Format with weekday and time
+    const startWeekday = startDate.toLocaleDateString('en-US', { weekday: 'short' });
+    const startTime = startDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+    const endTime = endDate.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', hour12: false });
+    const windowLabel = `${startWeekday} ${startTime}–${endTime}`;
+    const durationLabel = `${best.hours} ${best.hours === 1 ? 'hour' : 'hours'}`;
+    const sentence = `Best window: ${windowLabel} (${durationLabel})`;
     const infoEl = document.getElementById('window-info');
     if (infoEl) {
         infoEl.innerHTML = `
       <div class="window-info">
-        <p>${alt}</p>
+        <p>${sentence}</p>
         <p style="font-size: 9px; color: #999; margin-top: 6px;">Based on modelled forecasts for this grid cell, not a street sensor. Local conditions may differ.</p>
         <button id="download-ics" style="margin-top: 8px; padding: 6px 12px; background: rgba(125, 255, 155, 0.2); border: 1px solid rgba(125, 255, 155, 0.5); color: #7dff9b; border-radius: 2px; cursor: pointer; font-size: 11px;">
           Add to calendar
@@ -191,7 +194,7 @@ function displayQuietWindow() {
         }
     }
     // Speak the sentence
-    speakWindowSentence(alt);
+    speakWindowSentence(sentence);
 }
 /**
  * Stop the sweep
