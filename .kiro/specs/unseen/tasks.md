@@ -60,7 +60,7 @@ Sequence: contracts and pure core, then the fixture tool, then the instrument. C
   - `?fixture=<name>` with the recorded badge. A landing state that explains the kit in one sentence, and the attribution footer.
   - _Requirements: 8.2, 2.5_
 
-- [ ] 14. Skeptic pass, accessibility pass, README
+- [x] 14. Skeptic pass, accessibility pass, README
   - Run the `skeptic` agent. Fix every UI string it flags.
   - Keyboard paths, focus styles, aria-live summaries, contrast. `README.md`: what it is, how to run and test, data sources and attribution, honest limits, how the fixture MCP server works, and the license.
   - _Requirements: 9.1–9.4_
