@@ -179,9 +179,11 @@ function displayQuietWindow(): void {
   spiritboxState.lockedWindowIndex = best.startIndex;
 
   // Highlight the locked window
+  const nowIndex = spiritboxState.nowIndex;
   const slots = document.querySelectorAll('.hour-slot');
   slots.forEach((slot, idx) => {
-    if (idx >= best.startIndex && idx < best.startIndex + best.hours) {
+    const absoluteIndex = nowIndex + idx;
+    if (absoluteIndex >= best.startIndex && absoluteIndex < best.startIndex + best.hours) {
       slot.classList.add('locked');
     } else {
       slot.classList.remove('locked', 'active');
