@@ -144,6 +144,9 @@ function updateDialSweep(progress: number): void {
     return; // Don't sweep if locked
   }
 
+  // Clamp progress to [0, 1] to handle cases where currentTime < startTime
+  progress = Math.max(0, Math.min(1, progress));
+
   const slots = document.querySelectorAll('.hour-slot');
   const totalSlots = slots.length;
   const currentFrontIndex = Math.floor(progress * totalSlots);
@@ -157,8 +160,8 @@ function updateDialSweep(progress: number): void {
     }
   });
   
-  // Add front highlight to the current sweep front cell (only if not in reduced motion)
-  if (!prefersReducedMotion() && currentFrontIndex < totalSlots) {
+  // Add front highlight to the current sweep front cell (only if not in reduced motion and index is valid)
+  if (!prefersReducedMotion() && currentFrontIndex >= 0 && currentFrontIndex < totalSlots) {
     slots[currentFrontIndex].classList.add('front');
   }
 }
