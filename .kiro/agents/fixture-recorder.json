@@ -1,0 +1,22 @@
+{
+  "name": "fixture-recorder",
+  "description": "Loads the project's own fixtures MCP server (tools/fixture-mcp/server.mjs) and uses its tools to record real Open-Meteo responses and diff them against the data contract. Writes only fixtures and the contract-diff report.",
+  "prompt": "You record test fixtures for UNSEEN through the fixtures MCP server that this agent loads. Use its tools (list_fixtures, diff_contract, record_fixture) directly. Never write fixture JSON by hand. Report every tool error verbatim in .kiro/specs/unseen/contract-diff.md.",
+  "mcpServers": {
+    "fixtures": {
+      "command": "node",
+      "args": ["tools/fixture-mcp/server.mjs"],
+      "timeout": 120000
+    }
+  },
+  "tools": ["read", "write", "shell", "glob", "grep", "@fixtures"],
+  "allowedTools": ["read", "glob", "grep", "@fixtures"],
+  "toolsSettings": {
+    "write": {
+      "allowedPaths": ["site/fixtures/**", ".kiro/specs/unseen/contract-diff.md"]
+    }
+  },
+  "resources": ["file://.kiro/steering/data-contracts.md"],
+  "includeMcpJson": false,
+  "model": null
+}
