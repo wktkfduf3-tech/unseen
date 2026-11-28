@@ -5,18 +5,69 @@
   "mcpServers": {
     "fixtures": {
       "command": "node",
-      "args": ["tools/fixture-mcp/server.mjs"],
+      "args": [
+        "tools/fixture-mcp/server.mjs"
+      ],
       "timeout": 120000
     }
   },
-  "tools": ["read", "write", "shell", "glob", "grep", "@fixtures"],
-  "allowedTools": ["read", "glob", "grep", "@fixtures"],
+  "tools": [
+    "@fixtures",
+    "glob",
+    "grep",
+    "read",
+    "shell",
+    "write"
+  ],
+  "allowedTools": [
+    "read",
+    "glob",
+    "grep",
+    "@fixtures"
+  ],
   "toolsSettings": {
     "write": {
-      "allowedPaths": ["site/fixtures/**", ".kiro/specs/unseen/contract-diff.md"]
+      "allowedPaths": [
+        "site/fixtures/**",
+        ".kiro/specs/unseen/contract-diff.md"
+      ]
     }
   },
-  "resources": ["file://.kiro/steering/data-contracts.md"],
+  "resources": [
+    "file://.kiro/steering/data-contracts.md"
+  ],
   "includeMcpJson": false,
-  "model": null
+  "model": null,
+  "permissions": {
+    "rules": [
+      {
+        "capability": "fs_write",
+        "match": [
+          "site/fixtures/**",
+          ".kiro/specs/unseen/contract-diff.md"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "fs_read",
+        "effect": "allow"
+      },
+      {
+        "capability": "mcp",
+        "match": [
+          "fixtures/*"
+        ],
+        "effect": "allow"
+      },
+      {
+        "capability": "skill",
+        "effect": "allow"
+      }
+    ]
+  },
+  "kiroUpgrade": {
+    "revision": 3,
+    "fingerprint": "sha256:a5cac60a1160663c92ae2e09b3c209dd4370775e7e3ded2393627209be7b9d52",
+    "source": "sha256:b9dab58bf64b36d90d233767dd2ed57cd2d11f4d261267a97b2147c8d554a051"
+  }
 }

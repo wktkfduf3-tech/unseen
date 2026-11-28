@@ -10,6 +10,16 @@ import { initFieldLog, updateFieldLog } from './ui/fieldlog.js';
 import { getForecast } from './io/api.js';
 import { getCurrentLocation } from './io/place.js';
 import { assess } from './core/bands.js';
+/**
+ * Map each Mode to its tab and panel IDs
+ */
+const modeElementMap = {
+    METER: { tabId: 'meter-tab', panelId: 'meter-panel' },
+    LISTEN: { tabId: 'clicker-tab', panelId: 'clicker-panel' },
+    SWEEP: { tabId: 'spiritbox-tab', panelId: 'spiritbox-panel' },
+    LOG: { tabId: 'log-tab', panelId: 'log-panel' },
+    BESTIARY: { tabId: 'bestiary-tab', panelId: 'bestiary-panel' },
+};
 let appState = {
     currentMode: 'METER',
     forecast: null,
@@ -33,7 +43,8 @@ function getFixtureName() {
  */
 async function loadFixture(name) {
     try {
-        const response = await fetch(`/fixtures/${name}.json`);
+        const url = new URL(`fixtures/${name}.json`, document.baseURI);
+        const response = await fetch(url.href);
         if (!response.ok)
             return null;
         const data = await response.json();
@@ -123,21 +134,19 @@ function updateUI() {
  */
 function switchMode(mode) {
     appState.currentMode = mode;
+    const { tabId, panelId } = modeElementMap[mode];
     // Update tab visibility
     const tabs = document.querySelectorAll('#mode-dial button');
     tabs.forEach(tab => {
-        const isActive = tab.id === `${mode.toLowerCase()}-tab`;
+        const isActive = tab.id === tabId;
         tab.setAttribute('aria-selected', String(isActive));
-        if (!isActive) {
-            tab.setAttribute('aria-selected', 'false');
-        }
     });
     // Update panel visibility
     const panels = document.querySelectorAll('[role="tabpanel"]');
     panels.forEach(panel => {
         panel.setAttribute('hidden', '');
     });
-    const activePanel = document.getElementById(`${mode.toLowerCase()}-panel`);
+    const activePanel = document.getElementById(panelId);
     if (activePanel) {
         activePanel.removeAttribute('hidden');
     }
@@ -208,9 +217,12 @@ async function init() {
     }
 }
 // Start the app when DOM is ready
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    }
+    else {
+        init();
+    }
 }
-else {
-    init();
-}
+export { modeElementMap };
