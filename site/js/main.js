@@ -110,11 +110,25 @@ async function loadForecast() {
             showError('Could not fetch forecast');
             return;
         }
-        // Calculate now index from current time
-        const now = new Date();
-        const currentHour = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}T${String(now.getHours()).padStart(2, '0')}:00`;
-        const hourIndex = appState.forecast.hourly.time.findIndex(t => t >= currentHour);
-        appState.nowIndex = hourIndex >= 0 ? hourIndex : 0;
+        // Calculate now index from current.time if present, else fall back to wall clock
+        let nowIndex = 0;
+        if (appState.forecast.current && appState.forecast.current.time) {
+            // Find the index of the hour that contains current.time (last hourly time <= current.time)
+            const currentTime = appState.forecast.current.time;
+            nowIndex = appState.forecast.hourly.time.reduce((lastIdx, time, idx) => {
+                if (time <= currentTime)
+                    return idx;
+                return lastIdx;
+            }, 0);
+        }
+        else {
+            // Fallback: use wall clock
+            const now = new Date();
+            const currentHour = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}T${String(now.getHours()).padStart(2, '0')}:00`;
+            nowIndex = appState.forecast.hourly.time.findIndex(t => t >= currentHour);
+            nowIndex = nowIndex >= 0 ? nowIndex : 0;
+        }
+        appState.nowIndex = nowIndex;
         // Calculate initial assessment
         updateAssessment();
         updateUI();

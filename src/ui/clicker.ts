@@ -311,7 +311,7 @@ export function initClicker(): void {
     if (e.button === 0 || e.pointerType === 'touch') {
       e.preventDefault();
       e.stopPropagation();
-      handlePressStart(0); // Will be updated when assessment is available
+      handlePressStart(clickerState.currentBand); // Use the current band
     }
   });
 
@@ -333,7 +333,7 @@ export function initClicker(): void {
   document.addEventListener('keydown', (e) => {
     if (e.code === 'Space' && !clickerState.isPressed) {
       e.preventDefault();
-      handlePressStart(0); // Will be updated when assessment is available
+      handlePressStart(clickerState.currentBand); // Use the current band
     }
   });
 
