@@ -5,6 +5,13 @@
 
 import type { Assessment } from '../core/types';
 import { GHOST_NAMES, GHOST_NATURE } from '../core/ghosts';
+import {
+  CURRENT_PM2_5,
+  CURRENT_PM10,
+  CURRENT_NO2,
+  CURRENT_OZONE,
+  CURRENT_UV_INDEX,
+} from '../core/fields';
 
 type ShapeType = 'circle' | 'square' | 'triangle' | 'diamond' | 'cross' | 'dash';
 type BandNumber = 0 | 1 | 2 | 3 | 4;
@@ -229,9 +236,9 @@ function renderWorstCard(assessment: Assessment): void {
   const ratio = hazard.ratio !== null ? hazard.ratio.toFixed(1) : '—';
 
   let ratioLabelHtml = '';
-  if (hazard.pollutant === 'ozone') {
+  if (hazard.pollutant === CURRENT_OZONE) {
     ratioLabelHtml = `<div class="worst-card-ratio" style="color: ${color}">past 8-hour average = ×${ratio} the WHO 8-hour guideline</div>`;
-  } else if (hazard.pollutant !== 'uv_index') {
+  } else if (hazard.pollutant !== CURRENT_UV_INDEX) {
     ratioLabelHtml = `<div class="worst-card-ratio" style="color: ${color}">past 24-hour average = ×${ratio} the WHO 24-hour guideline</div>`;
   }
 
@@ -241,7 +248,7 @@ function renderWorstCard(assessment: Assessment): void {
       <div class="worst-card-nature">${GHOST_NATURE[hazard.pollutant]}</div>
       <div class="worst-card-reading">
         <span class="worst-card-value">${reading}</span>
-        <span class="worst-card-unit">${hazard.pollutant === 'uv_index' ? '' : 'µg/m³'}</span>
+        <span class="worst-card-unit">${hazard.pollutant === CURRENT_UV_INDEX ? '' : 'µg/m³'}</span>
       </div>
       ${ratioLabelHtml}
       <div class="worst-card-state">${bandWord}</div>
@@ -261,11 +268,11 @@ function renderBars(assessment: Assessment): void {
     const color = getBandColor(band);
     const reading = hazard.latest !== null ? hazard.latest.toFixed(1) : '—';
     const ratio = hazard.ratio !== null ? hazard.ratio.toFixed(1) : '—';
-    const unit = hazard.pollutant === 'uv_index' ? '' : 'µg/m³';
-    const label = hazard.pollutant === 'pm2_5' ? 'PM2.5' :
-                  hazard.pollutant === 'pm10' ? 'PM10' :
-                  hazard.pollutant === 'nitrogen_dioxide' ? 'NO₂' :
-                  hazard.pollutant === 'ozone' ? 'O₃' :
+    const unit = hazard.pollutant === CURRENT_UV_INDEX ? '' : 'µg/m³';
+    const label = hazard.pollutant === CURRENT_PM2_5 ? 'PM2.5' :
+                  hazard.pollutant === CURRENT_PM10 ? 'PM10' :
+                  hazard.pollutant === CURRENT_NO2 ? 'NO₂' :
+                  hazard.pollutant === CURRENT_OZONE ? 'O₃' :
                   'UV';
 
     return `
@@ -315,11 +322,11 @@ export function updateMeter(assessment: Assessment): void {
   
   let announcement = '';
   const hazardPoll = assessment.worst?.pollutant;
-  if (hazardPoll === 'pm2_5' || hazardPoll === 'pm10' || hazardPoll === 'nitrogen_dioxide') {
+  if (hazardPoll === CURRENT_PM2_5 || hazardPoll === CURRENT_PM10 || hazardPoll === CURRENT_NO2) {
     announcement = `${worstHazardName} — ${bandWord} — past 24-hour average = ×${ratio} the WHO 24-hour guideline`;
-  } else if (hazardPoll === 'ozone') {
+  } else if (hazardPoll === CURRENT_OZONE) {
     announcement = `${worstHazardName} — ${bandWord} — past 8-hour average = ×${ratio} the WHO 8-hour guideline`;
-  } else if (hazardPoll === 'uv_index') {
+  } else if (hazardPoll === CURRENT_UV_INDEX) {
     announcement = `${worstHazardName} — ${bandWord}`;
   }
 

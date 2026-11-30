@@ -73,7 +73,7 @@ function scanFiles(dir, basePath = '') {
     } else if (entry.isFile() && extname(entry.name) === '.ts' && entry.name !== 'fields.ts' && !entry.name.endsWith('.test.ts')) {
       // Skip types.ts, api.ts, log.ts, and ui files (they're allowed to reference field names in URLs/types/CSV/UI strings)
       if (entry.name === 'types.ts' || entry.name === 'api.ts' || entry.name === 'log.ts') continue;
-      if (relPath && relPath.includes('ui/')) continue;
+
 
       const content = readFileSync(path, 'utf-8');
 
